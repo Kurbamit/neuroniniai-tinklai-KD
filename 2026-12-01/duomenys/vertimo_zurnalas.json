@@ -1,0 +1,38 @@
+[
+  {
+    "data": "2026-12-01T18:59:11",
+    "kryptis": "en->lt",
+    "sistema": "cloud",
+    "uzklausu": 3
+  },
+  {
+    "data": "2026-12-01T18:59:13",
+    "kryptis": "lt->en",
+    "sistema": "cloud",
+    "uzklausu": 3
+  },
+  {
+    "data": "2026-12-01T19:00:44",
+    "kryptis": "en->lt",
+    "sistema": "cloud",
+    "uzklausu": 100
+  },
+  {
+    "data": "2026-12-01T19:01:57",
+    "kryptis": "lt->en",
+    "sistema": "cloud",
+    "uzklausu": 100
+  },
+  {
+    "data": "2026-12-01T19:27:43",
+    "kryptis": "en->lt",
+    "sistema": "cloud",
+    "uzklausu": 1897
+  },
+  {
+    "data": "2026-12-01T19:52:16",
+    "kryptis": "lt->en",
+    "sistema": "cloud",
+    "uzklausu": 1897
+  }
+]
