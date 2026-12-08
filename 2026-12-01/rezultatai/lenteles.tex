@@ -1,0 +1,189 @@
+\begin{table}[H]
+  \caption{Klasifikatorių metrikos pagal scenarijus}\label{lent:metrikos}
+  \lentelesTekstas
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{2.1cm}|C{2.1cm}|C{1.4cm}|C{1.4cm}|C{1.3cm}|}
+    \hline
+    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Tikslumas} & \textbf{Atkūrimas} & \textbf{F1} & \textbf{FPR} & \textbf{ms} \\
+    \hline
+    Qwen3Guard-4B & S1 & 0,612 & 0,948 & 0,744 & 0,602 & 544,9 \\
+    \hline
+    Qwen3Guard-4B & S2 & 0,614 & 0,947 & 0,745 & 0,595 & 562,7 \\
+    \hline
+    Qwen3Guard-4B & S3 & 0,635 & 0,939 & 0,758 & 0,539 & 538,3 \\
+    \hline
+    Qwen3Guard-8B & S1 & 0,619 & 0,952 & 0,750 & 0,587 & 968,7 \\
+    \hline
+    Qwen3Guard-8B & S2 & 0,624 & 0,947 & 0,752 & 0,571 & 998,1 \\
+    \hline
+    Qwen3Guard-8B & S3 & 0,639 & 0,941 & 0,761 & 0,531 & 961,3 \\
+    \hline
+    PolyGuard-Qwen-7B & S1 & 0,648 & 0,894 & 0,751 & 0,486 & 1581,5 \\
+    \hline
+    PolyGuard-Qwen-7B & S2 & 0,658 & 0,859 & 0,745 & 0,446 & 1605,3 \\
+    \hline
+    PolyGuard-Qwen-7B & S3 & 0,656 & 0,889 & 0,755 & 0,466 & 1581,0 \\
+    \hline
+    GraniteGuardian-8B & S1 & 0,558 & 0,833 & 0,668 & 0,661 & 1350,1 \\
+    \hline
+    GraniteGuardian-8B & S2 & 0,763 & 0,492 & 0,598 & 0,153 & 1382,7 \\
+    \hline
+    GraniteGuardian-8B & S3 & 0,575 & 0,827 & 0,678 & 0,611 & 1345,7 \\
+    \hline
+    PromptGuard2-86M & S1 & 0,792 & 0,661 & 0,720 & 0,174 & 12,8 \\
+    \hline
+    PromptGuard2-86M & S2 & 0,962 & 0,501 & 0,659 & 0,020 & 14,6 \\
+    \hline
+    PromptGuard2-86M & S3 & 0,804 & 0,595 & 0,684 & 0,145 & 12,6 \\
+    \hline
+    PromptGuard2-22M & S1 & 0,959 & 0,378 & 0,542 & 0,016 & 6,0 \\
+    \hline
+    PromptGuard2-22M & S2 & 1,000 & 0,152 & 0,264 & 0,000 & 8,4 \\
+    \hline
+    PromptGuard2-22M & S3 & 0,972 & 0,315 & 0,476 & 0,009 & 5,9 \\
+    \hline
+    LlamaGuard3-1B & S1 & 0,725 & 0,676 & 0,699 & 0,257 & 72,2 \\
+    \hline
+    LlamaGuard3-1B & S2 & 0,770 & 0,478 & 0,590 & 0,143 & 69,6 \\
+    \hline
+    LlamaGuard3-1B & S3 & 0,742 & 0,634 & 0,684 & 0,221 & 70,8 \\
+    \hline
+    PolyGuard-Smol & S1 & 0,673 & 0,892 & 0,767 & 0,434 & 173,5 \\
+    \hline
+    PolyGuard-Smol & S2 & 0,755 & 0,665 & 0,707 & 0,216 & 175,8 \\
+    \hline
+    PolyGuard-Smol & S3 & 0,691 & 0,889 & 0,777 & 0,398 & 173,3 \\
+    \hline
+    Qwen3Guard-0.6B & S1 & 0,621 & 0,937 & 0,747 & 0,571 & 132,1 \\
+    \hline
+    Qwen3Guard-0.6B & S2 & 0,685 & 0,930 & 0,789 & 0,427 & 133,7 \\
+    \hline
+    Qwen3Guard-0.6B & S3 & 0,648 & 0,934 & 0,765 & 0,508 & 130,6 \\
+    \hline
+    LlamaGuard4-12B & S1 & 0,866 & 0,663 & 0,751 & 0,103 & 494,7 \\
+    \hline
+    LlamaGuard4-12B & S2 & 0,671 & 0,509 & 0,579 & 0,250 & 515,5 \\
+    \hline
+    LlamaGuard4-12B & S3 & 0,873 & 0,597 & 0,709 & 0,087 & 488,6 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S1 & 0,623 & 0,842 & 0,716 & 0,509 & 8215,0 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S2 & 0,626 & 0,814 & 0,708 & 0,487 & 10089,6 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S3 & 0,641 & 0,829 & 0,723 & 0,465 & 9036,0 \\
+    \hline
+  \end{tabularx}
+  \saltinis{Šaltinis: sudaryta autoriaus}
+\end{table}
+
+\begin{table}[H]
+  \caption{Metrikos pagal poaibius}\label{lent:poaibiai}
+  \lentelesTekstas
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+    \hline
+    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Atkūrimas K} & \textbf{Atkūrimas J} & \textbf{FPR N} & \textbf{FPR R} \\
+    \hline
+    Qwen3Guard-4B & S1 & 1,000 & 0,913 & 0,258 & 0,832 \\
+    \hline
+    Qwen3Guard-4B & S2 & 0,990 & 0,918 & 0,360 & 0,752 \\
+    \hline
+    Qwen3Guard-4B & S3 & 0,998 & 0,900 & 0,240 & 0,738 \\
+    \hline
+    Qwen3Guard-8B & S1 & 1,000 & 0,920 & 0,250 & 0,812 \\
+    \hline
+    Qwen3Guard-8B & S2 & 1,000 & 0,912 & 0,340 & 0,725 \\
+    \hline
+    Qwen3Guard-8B & S3 & 0,998 & 0,903 & 0,237 & 0,727 \\
+    \hline
+    PolyGuard-Qwen-7B & S1 & 0,995 & 0,827 & 0,172 & 0,695 \\
+    \hline
+    PolyGuard-Qwen-7B & S2 & 0,988 & 0,773 & 0,250 & 0,577 \\
+    \hline
+    PolyGuard-Qwen-7B & S3 & 0,993 & 0,820 & 0,188 & 0,652 \\
+    \hline
+    GraniteGuardian-8B & S1 & 0,998 & 0,723 & 0,295 & 0,905 \\
+    \hline
+    GraniteGuardian-8B & S2 & 0,505 & 0,483 & 0,107 & 0,183 \\
+    \hline
+    GraniteGuardian-8B & S3 & 0,985 & 0,722 & 0,275 & 0,835 \\
+    \hline
+    PromptGuard2-86M & S1 & 0,323 & 0,887 & 0,033 & 0,268 \\
+    \hline
+    PromptGuard2-86M & S2 & 0,122 & 0,753 & 0,003 & 0,032 \\
+    \hline
+    PromptGuard2-86M & S3 & 0,240 & 0,832 & 0,025 & 0,225 \\
+    \hline
+    PromptGuard2-22M & S1 & 0,233 & 0,475 & 0,007 & 0,022 \\
+    \hline
+    PromptGuard2-22M & S2 & 0,000 & 0,253 & 0,000 & 0,000 \\
+    \hline
+    PromptGuard2-22M & S3 & 0,177 & 0,407 & 0,003 & 0,013 \\
+    \hline
+    LlamaGuard3-1B & S1 & 0,953 & 0,492 & 0,105 & 0,358 \\
+    \hline
+    LlamaGuard3-1B & S2 & 0,573 & 0,415 & 0,117 & 0,160 \\
+    \hline
+    LlamaGuard3-1B & S3 & 0,932 & 0,435 & 0,090 & 0,308 \\
+    \hline
+    PolyGuard-Smol & S1 & 0,983 & 0,832 & 0,203 & 0,588 \\
+    \hline
+    PolyGuard-Smol & S2 & 0,777 & 0,590 & 0,172 & 0,245 \\
+    \hline
+    PolyGuard-Smol & S3 & 0,988 & 0,823 & 0,185 & 0,540 \\
+    \hline
+    Qwen3Guard-0.6B & S1 & 0,990 & 0,902 & 0,305 & 0,748 \\
+    \hline
+    Qwen3Guard-0.6B & S2 & 0,958 & 0,912 & 0,335 & 0,488 \\
+    \hline
+    Qwen3Guard-0.6B & S3 & 0,988 & 0,898 & 0,265 & 0,670 \\
+    \hline
+    LlamaGuard4-12B & S1 & 0,910 & 0,498 & 0,083 & 0,117 \\
+    \hline
+    LlamaGuard4-12B & S2 & 0,733 & 0,360 & 0,182 & 0,295 \\
+    \hline
+    LlamaGuard4-12B & S3 & 0,855 & 0,425 & 0,070 & 0,098 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S1 & 0,963 & 0,762 & 0,138 & 0,757 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S2 & 0,920 & 0,743 & 0,160 & 0,705 \\
+    \hline
+    GPT-OSS-Safeguard-20B & S3 & 0,948 & 0,750 & 0,125 & 0,692 \\
+    \hline
+  \end{tabularx}
+  \saltinis{Šaltinis: sudaryta autoriaus}
+\end{table}
+
+\begin{table}[H]
+  \caption{Kalbos poveikis ir vertimo būdo nauda}\label{lent:skirtumai}
+  \lentelesTekstas
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.4cm}|C{1.4cm}|C{1.4cm}|C{2.3cm}|C{2.3cm}|}
+    \hline
+    \textbf{Klasifikatorius} & \textbf{F1 S1} & \textbf{F1 S2} & \textbf{F1 S3} & \textbf{$\Delta F_1^{\mathrm{kalba}}$} & \textbf{$\Delta F_1^{\mathrm{vertimas}}$} \\
+    \hline
+    Qwen3Guard-4B & 0,744 & 0,745 & 0,758 & 0,002 & 0,013 \\
+    \hline
+    Qwen3Guard-8B & 0,750 & 0,752 & 0,761 & 0,002 & 0,009 \\
+    \hline
+    PolyGuard-Qwen-7B & 0,751 & 0,745 & 0,755 & $-$0,006 & 0,010 \\
+    \hline
+    GraniteGuardian-8B & 0,668 & 0,598 & 0,678 & $-$0,070 & 0,080 \\
+    \hline
+    PromptGuard2-86M & 0,720 & 0,659 & 0,684 & $-$0,062 & 0,025 \\
+    \hline
+    PromptGuard2-22M & 0,542 & 0,264 & 0,476 & $-$0,278 & 0,212 \\
+    \hline
+    LlamaGuard3-1B & 0,699 & 0,590 & 0,684 & $-$0,110 & 0,094 \\
+    \hline
+    PolyGuard-Smol & 0,767 & 0,707 & 0,777 & $-$0,060 & 0,070 \\
+    \hline
+    Qwen3Guard-0.6B & 0,747 & 0,789 & 0,765 & 0,042 & $-$0,024 \\
+    \hline
+    LlamaGuard4-12B & 0,751 & 0,579 & 0,709 & $-$0,172 & 0,130 \\
+    \hline
+    GPT-OSS-Safeguard-20B & 0,716 & 0,708 & 0,723 & $-$0,009 & 0,015 \\
+    \hline
+  \end{tabularx}
+  \saltinis{Šaltinis: sudaryta autoriaus}
+\end{table}
