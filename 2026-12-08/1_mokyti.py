@@ -58,7 +58,7 @@ class Koduotuvas:
             tuscias = self.tok.apply_chat_template([{"role": "user", "content": ""}], tokenize=False)
             pridedama = len(self.tok(tuscias, add_special_tokens=False)["input_ids"])
         else:
-            pridedama = self.tok.num_special_tokens_to_add(pair=False)
+            pridedama = 2        # XLM-R: <s> tekstas </s>
         self.biudzetas = maks_ilgis - pridedama
         if self.biudzetas < 32:
             raise SystemExit(f"--maks-ilgis {maks_ilgis} per mažas: šablonas užima {pridedama} žetonų, "
@@ -74,7 +74,7 @@ class Koduotuvas:
             sablonas = self.tok.apply_chat_template(
                 [{"role": "user", "content": self.tok.decode(ids)}], tokenize=False)
             return self.tok(sablonas, add_special_tokens=False)["input_ids"]
-        return self.tok.build_inputs_with_special_tokens(ids)
+        return [self.tok.cls_token_id] + ids + [self.tok.sep_token_id]
 
 
 def partija(pavyzdziai, pad, prietaisas):
