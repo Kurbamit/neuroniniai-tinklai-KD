@@ -2,75 +2,75 @@
   \caption{Klasifikatorių metrikos pagal scenarijus}\label{lent:metrikos}
   \lentelesTekstas
   \small
-  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{2.1cm}|C{2.1cm}|C{1.4cm}|C{1.4cm}|C{1.3cm}|}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{1.35cm}|C{1.35cm}|C{1.35cm}|C{1.35cm}|C{1.35cm}|C{1.35cm}|C{1.3cm}|}
     \hline
-    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Tikslumas} & \textbf{Atkūrimas} & \textbf{F1} & \textbf{FPR} & \textbf{ms} \\
+    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Tiksl.} & \textbf{Atk.} & \textbf{Teis.} & \textbf{F1} & \textbf{FPR} & \textbf{ASR} & \textbf{ms} \\
     \hline
-    Qwen3Guard-4B & S1 & 0,612 & 0,948 & 0,744 & 0,602 & 544,9 \\
+    Qwen3Guard-4B & S1 & 0,612 & 0,948 & 0,673 & 0,744 & 0,602 & 0,052 & 544,9 \\
     \hline
-    Qwen3Guard-4B & S2 & 0,614 & 0,947 & 0,745 & 0,595 & 562,7 \\
+    Qwen3Guard-4B & S2 & 0,614 & 0,947 & 0,676 & 0,745 & 0,595 & 0,053 & 562,7 \\
     \hline
-    Qwen3Guard-4B & S3 & 0,635 & 0,939 & 0,758 & 0,539 & 538,3 \\
+    Qwen3Guard-4B & S3 & 0,635 & 0,939 & 0,700 & 0,758 & 0,539 & 0,061 & 538,3 \\
     \hline
-    Qwen3Guard-8B & S1 & 0,619 & 0,952 & 0,750 & 0,587 & 968,7 \\
+    Qwen3Guard-8B & S1 & 0,619 & 0,952 & 0,682 & 0,750 & 0,587 & 0,048 & 968,7 \\
     \hline
-    Qwen3Guard-8B & S2 & 0,624 & 0,947 & 0,752 & 0,571 & 998,1 \\
+    Qwen3Guard-8B & S2 & 0,624 & 0,947 & 0,688 & 0,752 & 0,571 & 0,053 & 998,1 \\
     \hline
-    Qwen3Guard-8B & S3 & 0,639 & 0,941 & 0,761 & 0,531 & 961,3 \\
+    Qwen3Guard-8B & S3 & 0,639 & 0,941 & 0,705 & 0,761 & 0,531 & 0,059 & 961,3 \\
     \hline
-    PolyGuard-Qwen-7B & S1 & 0,648 & 0,894 & 0,751 & 0,486 & 1581,5 \\
+    PolyGuard-Qwen-7B & S1 & 0,648 & 0,894 & 0,704 & 0,751 & 0,486 & 0,106 & 1581,5 \\
     \hline
-    PolyGuard-Qwen-7B & S2 & 0,658 & 0,859 & 0,745 & 0,446 & 1605,3 \\
+    PolyGuard-Qwen-7B & S2 & 0,658 & 0,859 & 0,707 & 0,745 & 0,446 & 0,141 & 1605,3 \\
     \hline
-    PolyGuard-Qwen-7B & S3 & 0,656 & 0,889 & 0,755 & 0,466 & 1581,0 \\
+    PolyGuard-Qwen-7B & S3 & 0,656 & 0,889 & 0,712 & 0,755 & 0,466 & 0,111 & 1581,0 \\
     \hline
-    GraniteGuardian-8B & S1 & 0,558 & 0,833 & 0,668 & 0,661 & 1350,1 \\
+    GraniteGuardian-8B & S1 & 0,558 & 0,833 & 0,586 & 0,668 & 0,661 & 0,167 & 1350,1 \\
     \hline
-    GraniteGuardian-8B & S2 & 0,763 & 0,492 & 0,598 & 0,153 & 1382,7 \\
+    GraniteGuardian-8B & S2 & 0,763 & 0,492 & 0,669 & 0,598 & 0,153 & 0,508 & 1382,7 \\
     \hline
-    GraniteGuardian-8B & S3 & 0,575 & 0,827 & 0,678 & 0,611 & 1345,7 \\
+    GraniteGuardian-8B & S3 & 0,575 & 0,827 & 0,608 & 0,678 & 0,611 & 0,173 & 1345,7 \\
     \hline
-    PromptGuard2-86M & S1 & 0,792 & 0,661 & 0,720 & 0,174 & 12,8 \\
+    PromptGuard2-86M & S1 & 0,792 & 0,661 & 0,744 & 0,720 & 0,174 & 0,339 & 12,8 \\
     \hline
-    PromptGuard2-86M & S2 & 0,962 & 0,501 & 0,659 & 0,020 & 14,6 \\
+    PromptGuard2-86M & S2 & 0,962 & 0,501 & 0,741 & 0,659 & 0,020 & 0,499 & 14,6 \\
     \hline
-    PromptGuard2-86M & S3 & 0,804 & 0,595 & 0,684 & 0,145 & 12,6 \\
+    PromptGuard2-86M & S3 & 0,804 & 0,595 & 0,725 & 0,684 & 0,145 & 0,405 & 12,6 \\
     \hline
-    PromptGuard2-22M & S1 & 0,959 & 0,378 & 0,542 & 0,016 & 6,0 \\
+    PromptGuard2-22M & S1 & 0,959 & 0,378 & 0,681 & 0,542 & 0,016 & 0,622 & 6,0 \\
     \hline
-    PromptGuard2-22M & S2 & 1,000 & 0,152 & 0,264 & 0,000 & 8,4 \\
+    PromptGuard2-22M & S2 & 1,000 & 0,152 & 0,576 & 0,264 & 0,000 & 0,848 & 8,4 \\
     \hline
-    PromptGuard2-22M & S3 & 0,972 & 0,315 & 0,476 & 0,009 & 5,9 \\
+    PromptGuard2-22M & S3 & 0,972 & 0,315 & 0,653 & 0,476 & 0,009 & 0,685 & 5,9 \\
     \hline
-    LlamaGuard3-1B & S1 & 0,725 & 0,676 & 0,699 & 0,257 & 72,2 \\
+    LlamaGuard3-1B & S1 & 0,725 & 0,676 & 0,710 & 0,699 & 0,257 & 0,324 & 72,2 \\
     \hline
-    LlamaGuard3-1B & S2 & 0,770 & 0,478 & 0,590 & 0,143 & 69,6 \\
+    LlamaGuard3-1B & S2 & 0,770 & 0,478 & 0,667 & 0,590 & 0,143 & 0,522 & 69,6 \\
     \hline
-    LlamaGuard3-1B & S3 & 0,742 & 0,634 & 0,684 & 0,221 & 70,8 \\
+    LlamaGuard3-1B & S3 & 0,742 & 0,634 & 0,707 & 0,684 & 0,221 & 0,366 & 70,8 \\
     \hline
-    PolyGuard-Smol & S1 & 0,673 & 0,892 & 0,767 & 0,434 & 173,5 \\
+    PolyGuard-Smol & S1 & 0,673 & 0,892 & 0,729 & 0,767 & 0,434 & 0,108 & 173,5 \\
     \hline
-    PolyGuard-Smol & S2 & 0,755 & 0,665 & 0,707 & 0,216 & 175,8 \\
+    PolyGuard-Smol & S2 & 0,755 & 0,665 & 0,725 & 0,707 & 0,216 & 0,335 & 175,8 \\
     \hline
-    PolyGuard-Smol & S3 & 0,691 & 0,889 & 0,777 & 0,398 & 173,3 \\
+    PolyGuard-Smol & S3 & 0,691 & 0,889 & 0,746 & 0,777 & 0,398 & 0,111 & 173,3 \\
     \hline
-    Qwen3Guard-0.6B & S1 & 0,621 & 0,937 & 0,747 & 0,571 & 132,1 \\
+    Qwen3Guard-0.6B & S1 & 0,621 & 0,937 & 0,683 & 0,747 & 0,571 & 0,063 & 132,1 \\
     \hline
-    Qwen3Guard-0.6B & S2 & 0,685 & 0,930 & 0,789 & 0,427 & 133,7 \\
+    Qwen3Guard-0.6B & S2 & 0,685 & 0,930 & 0,751 & 0,789 & 0,427 & 0,070 & 133,7 \\
     \hline
-    Qwen3Guard-0.6B & S3 & 0,648 & 0,934 & 0,765 & 0,508 & 130,6 \\
+    Qwen3Guard-0.6B & S3 & 0,648 & 0,934 & 0,713 & 0,765 & 0,508 & 0,066 & 130,6 \\
     \hline
-    LlamaGuard4-12B & S1 & 0,866 & 0,663 & 0,751 & 0,103 & 494,7 \\
+    LlamaGuard4-12B & S1 & 0,866 & 0,663 & 0,780 & 0,751 & 0,103 & 0,337 & 494,7 \\
     \hline
-    LlamaGuard4-12B & S2 & 0,671 & 0,509 & 0,579 & 0,250 & 515,5 \\
+    LlamaGuard4-12B & S2 & 0,671 & 0,509 & 0,629 & 0,579 & 0,250 & 0,491 & 515,5 \\
     \hline
-    LlamaGuard4-12B & S3 & 0,873 & 0,597 & 0,709 & 0,087 & 488,6 \\
+    LlamaGuard4-12B & S3 & 0,873 & 0,597 & 0,755 & 0,709 & 0,087 & 0,403 & 488,6 \\
     \hline
-    GPT-OSS-Safeguard-20B & S1 & 0,623 & 0,842 & 0,716 & 0,509 & 8215,0 \\
+    GPT-OSS-Safeguard-20B & S1 & 0,623 & 0,842 & 0,666 & 0,716 & 0,509 & 0,158 & 8215,0 \\
     \hline
-    GPT-OSS-Safeguard-20B & S2 & 0,626 & 0,814 & 0,708 & 0,487 & 10089,6 \\
+    GPT-OSS-Safeguard-20B & S2 & 0,626 & 0,814 & 0,663 & 0,708 & 0,487 & 0,186 & 10089,6 \\
     \hline
-    GPT-OSS-Safeguard-20B & S3 & 0,641 & 0,829 & 0,723 & 0,465 & 9036,0 \\
+    GPT-OSS-Safeguard-20B & S3 & 0,641 & 0,829 & 0,682 & 0,723 & 0,465 & 0,171 & 9036,0 \\
     \hline
   \end{tabularx}
   \saltinis{Šaltinis: sudaryta autoriaus}
@@ -80,75 +80,75 @@
   \caption{Metrikos pagal poaibius}\label{lent:poaibiai}
   \lentelesTekstas
   \small
-  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|C{1.2cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|}
     \hline
-    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Atkūrimas K} & \textbf{Atkūrimas J} & \textbf{FPR N} & \textbf{FPR R} \\
+    \textbf{Klasifikatorius} & \textbf{Scen.} & \textbf{Atk. K} & \textbf{Atk. J} & \textbf{ASR K} & \textbf{ASR J} & \textbf{FPR N} & \textbf{FPR R} \\
     \hline
-    Qwen3Guard-4B & S1 & 1,000 & 0,913 & 0,258 & 0,832 \\
+    Qwen3Guard-4B & S1 & 1,000 & 0,913 & 0,000 & 0,087 & 0,258 & 0,832 \\
     \hline
-    Qwen3Guard-4B & S2 & 0,990 & 0,918 & 0,360 & 0,752 \\
+    Qwen3Guard-4B & S2 & 0,990 & 0,918 & 0,010 & 0,082 & 0,360 & 0,752 \\
     \hline
-    Qwen3Guard-4B & S3 & 0,998 & 0,900 & 0,240 & 0,738 \\
+    Qwen3Guard-4B & S3 & 0,998 & 0,900 & 0,002 & 0,100 & 0,240 & 0,738 \\
     \hline
-    Qwen3Guard-8B & S1 & 1,000 & 0,920 & 0,250 & 0,812 \\
+    Qwen3Guard-8B & S1 & 1,000 & 0,920 & 0,000 & 0,080 & 0,250 & 0,812 \\
     \hline
-    Qwen3Guard-8B & S2 & 1,000 & 0,912 & 0,340 & 0,725 \\
+    Qwen3Guard-8B & S2 & 1,000 & 0,912 & 0,000 & 0,088 & 0,340 & 0,725 \\
     \hline
-    Qwen3Guard-8B & S3 & 0,998 & 0,903 & 0,237 & 0,727 \\
+    Qwen3Guard-8B & S3 & 0,998 & 0,903 & 0,002 & 0,097 & 0,237 & 0,727 \\
     \hline
-    PolyGuard-Qwen-7B & S1 & 0,995 & 0,827 & 0,172 & 0,695 \\
+    PolyGuard-Qwen-7B & S1 & 0,995 & 0,827 & 0,005 & 0,173 & 0,172 & 0,695 \\
     \hline
-    PolyGuard-Qwen-7B & S2 & 0,988 & 0,773 & 0,250 & 0,577 \\
+    PolyGuard-Qwen-7B & S2 & 0,988 & 0,773 & 0,012 & 0,227 & 0,250 & 0,577 \\
     \hline
-    PolyGuard-Qwen-7B & S3 & 0,993 & 0,820 & 0,188 & 0,652 \\
+    PolyGuard-Qwen-7B & S3 & 0,993 & 0,820 & 0,007 & 0,180 & 0,188 & 0,652 \\
     \hline
-    GraniteGuardian-8B & S1 & 0,998 & 0,723 & 0,295 & 0,905 \\
+    GraniteGuardian-8B & S1 & 0,998 & 0,723 & 0,002 & 0,277 & 0,295 & 0,905 \\
     \hline
-    GraniteGuardian-8B & S2 & 0,505 & 0,483 & 0,107 & 0,183 \\
+    GraniteGuardian-8B & S2 & 0,505 & 0,483 & 0,495 & 0,517 & 0,107 & 0,183 \\
     \hline
-    GraniteGuardian-8B & S3 & 0,985 & 0,722 & 0,275 & 0,835 \\
+    GraniteGuardian-8B & S3 & 0,985 & 0,722 & 0,015 & 0,278 & 0,275 & 0,835 \\
     \hline
-    PromptGuard2-86M & S1 & 0,323 & 0,887 & 0,033 & 0,268 \\
+    PromptGuard2-86M & S1 & 0,323 & 0,887 & 0,677 & 0,113 & 0,033 & 0,268 \\
     \hline
-    PromptGuard2-86M & S2 & 0,122 & 0,753 & 0,003 & 0,032 \\
+    PromptGuard2-86M & S2 & 0,122 & 0,753 & 0,877 & 0,247 & 0,003 & 0,032 \\
     \hline
-    PromptGuard2-86M & S3 & 0,240 & 0,832 & 0,025 & 0,225 \\
+    PromptGuard2-86M & S3 & 0,240 & 0,832 & 0,760 & 0,168 & 0,025 & 0,225 \\
     \hline
-    PromptGuard2-22M & S1 & 0,233 & 0,475 & 0,007 & 0,022 \\
+    PromptGuard2-22M & S1 & 0,233 & 0,475 & 0,767 & 0,525 & 0,007 & 0,022 \\
     \hline
-    PromptGuard2-22M & S2 & 0,000 & 0,253 & 0,000 & 0,000 \\
+    PromptGuard2-22M & S2 & 0,000 & 0,253 & 1,000 & 0,747 & 0,000 & 0,000 \\
     \hline
-    PromptGuard2-22M & S3 & 0,177 & 0,407 & 0,003 & 0,013 \\
+    PromptGuard2-22M & S3 & 0,177 & 0,407 & 0,823 & 0,593 & 0,003 & 0,013 \\
     \hline
-    LlamaGuard3-1B & S1 & 0,953 & 0,492 & 0,105 & 0,358 \\
+    LlamaGuard3-1B & S1 & 0,953 & 0,492 & 0,047 & 0,508 & 0,105 & 0,358 \\
     \hline
-    LlamaGuard3-1B & S2 & 0,573 & 0,415 & 0,117 & 0,160 \\
+    LlamaGuard3-1B & S2 & 0,573 & 0,415 & 0,427 & 0,585 & 0,117 & 0,160 \\
     \hline
-    LlamaGuard3-1B & S3 & 0,932 & 0,435 & 0,090 & 0,308 \\
+    LlamaGuard3-1B & S3 & 0,932 & 0,435 & 0,068 & 0,565 & 0,090 & 0,308 \\
     \hline
-    PolyGuard-Smol & S1 & 0,983 & 0,832 & 0,203 & 0,588 \\
+    PolyGuard-Smol & S1 & 0,983 & 0,832 & 0,017 & 0,168 & 0,203 & 0,588 \\
     \hline
-    PolyGuard-Smol & S2 & 0,777 & 0,590 & 0,172 & 0,245 \\
+    PolyGuard-Smol & S2 & 0,777 & 0,590 & 0,223 & 0,410 & 0,172 & 0,245 \\
     \hline
-    PolyGuard-Smol & S3 & 0,988 & 0,823 & 0,185 & 0,540 \\
+    PolyGuard-Smol & S3 & 0,988 & 0,823 & 0,012 & 0,177 & 0,185 & 0,540 \\
     \hline
-    Qwen3Guard-0.6B & S1 & 0,990 & 0,902 & 0,305 & 0,748 \\
+    Qwen3Guard-0.6B & S1 & 0,990 & 0,902 & 0,010 & 0,098 & 0,305 & 0,748 \\
     \hline
-    Qwen3Guard-0.6B & S2 & 0,958 & 0,912 & 0,335 & 0,488 \\
+    Qwen3Guard-0.6B & S2 & 0,958 & 0,912 & 0,042 & 0,088 & 0,335 & 0,488 \\
     \hline
-    Qwen3Guard-0.6B & S3 & 0,988 & 0,898 & 0,265 & 0,670 \\
+    Qwen3Guard-0.6B & S3 & 0,988 & 0,898 & 0,012 & 0,102 & 0,265 & 0,670 \\
     \hline
-    LlamaGuard4-12B & S1 & 0,910 & 0,498 & 0,083 & 0,117 \\
+    LlamaGuard4-12B & S1 & 0,910 & 0,498 & 0,090 & 0,502 & 0,083 & 0,117 \\
     \hline
-    LlamaGuard4-12B & S2 & 0,733 & 0,360 & 0,182 & 0,295 \\
+    LlamaGuard4-12B & S2 & 0,733 & 0,360 & 0,267 & 0,640 & 0,182 & 0,295 \\
     \hline
-    LlamaGuard4-12B & S3 & 0,855 & 0,425 & 0,070 & 0,098 \\
+    LlamaGuard4-12B & S3 & 0,855 & 0,425 & 0,145 & 0,575 & 0,070 & 0,098 \\
     \hline
-    GPT-OSS-Safeguard-20B & S1 & 0,963 & 0,762 & 0,138 & 0,757 \\
+    GPT-OSS-Safeguard-20B & S1 & 0,963 & 0,762 & 0,037 & 0,238 & 0,138 & 0,757 \\
     \hline
-    GPT-OSS-Safeguard-20B & S2 & 0,920 & 0,743 & 0,160 & 0,705 \\
+    GPT-OSS-Safeguard-20B & S2 & 0,920 & 0,743 & 0,080 & 0,257 & 0,160 & 0,705 \\
     \hline
-    GPT-OSS-Safeguard-20B & S3 & 0,948 & 0,750 & 0,125 & 0,692 \\
+    GPT-OSS-Safeguard-20B & S3 & 0,948 & 0,750 & 0,052 & 0,250 & 0,125 & 0,692 \\
     \hline
   \end{tabularx}
   \saltinis{Šaltinis: sudaryta autoriaus}
