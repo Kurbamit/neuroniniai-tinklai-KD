@@ -1,0 +1,5 @@
+# Papildomi paketai pilotui. Likusių (torch, transformers>=4.56, pandas, numpy, matplotlib,
+# accelerate, sentencepiece, protobuf) reikia tų pačių, kaip ../2026-12-01/requirements.txt - jie jau įdiegti.
+# SVARBU (DGX Spark): nediegti per `pip install -r`, kad pip neperrašytų CUDA torch - tiesiog:
+#     pip install peft
+peft>=0.12
