@@ -17,7 +17,9 @@ validacijoje FPR ≈ 5 % ir ≈ 10 %. Jie išsaugomi kartu su prognozėmis ir na
 
 Rezultatai: rezultatai/<modelis>_seed<S>_fold<K>.csv (prognozės neregėtoms užklausoms),
             rezultatai/delsa.csv (vienos užklausos delsa, batch=1).
-Skriptas tęsia darbą: jau suskaičiuotos dalys (fold) praleidžiamos (--perrasyti kad perskaičiuotų).
+Skriptas tęsia darbą po nutrūkimo: jau suskaičiuotos dalys (fold) praleidžiamos, o nebaigta dalis tęsiama iš
+paskutinio kontrolinio taško (rezultatai/checkpoints/, išsaugoma kas --ckpt-kas žingsnių ir kiekvienos epochos
+pabaigoje). Tiesiog paleiskite tą pačią komandą dar kartą. --perrasyti perskaičiuoja viską iš naujo.
 
 Paleidimas:
     python 1_mokyti.py                              # abu modeliai, 5 dalys
@@ -27,6 +29,7 @@ Paleidimas:
 import argparse
 import gc
 import math
+import os
 import random
 import time
 
@@ -130,21 +133,62 @@ def prognozuoti(modelis, ids_sarasas, pad, prietaisas, batch):
     return rezultatas
 
 
-def mokyti(modelis, mok, val_x, val_y, cfg, args, pad, prietaisas, fold):
+def issaugoti_atomiskai(objektas, kelias):
+    """Rašo į laikiną failą ir tik tada pervadina - nutrūkus sesijai senas failas lieka sveikas."""
+    laikinas = kelias.with_name(kelias.name + ".tmp")
+    torch.save(objektas, laikinas)
+    os.replace(laikinas, kelias)
+
+
+def mokyti(modelis, mok, val_x, val_y, cfg, args, pad, prietaisas, fold, ckpt, konfigas):
+    """
+    Mokymas su kontroliniais taškais (ckpt). Taškas išsaugomas kas --ckpt-kas žingsnių ir kiekvienos epochos
+    pabaigoje; jame yra apmokomi svoriai (XLM-R - visi, Qwen - LoRA ir galvutė), optimizatorius, mokymosi greičio
+    planuoklis ir vieta (epocha, kelinta partija). Paleidus iš naujo, mokymas tęsiamas nuo paskutinio taško.
+    Duomenų tvarka kiekvienai epochai nustatoma pagal (seed, fold, epocha), todėl tęsinys eina tais pačiais
+    duomenimis. Jei taško nustatymai (modelis, epochos, lr, batch...) skiriasi - taškas ignoruojamas.
+    """
     params = [p for p in modelis.parameters() if p.requires_grad]
+    apmokomi = {n for n, p in modelis.named_parameters() if p.requires_grad}
     opt = torch.optim.AdamW(params, lr=args.lr or cfg["lr"], weight_decay=0.01)
     epochos = args.epochos or cfg["epochos"]
     per_epocha = math.ceil(len(mok) / args.batch)
     viso, apsilimas = per_epocha * epochos, max(1, int(0.1 * per_epocha * epochos))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / apsilimas if s < apsilimas else max(0.0, (viso - s) / max(1, viso - apsilimas)))
-    rng = random.Random(args.seed * 100 + fold)
-    for epocha in range(1, epochos + 1):
+
+    ep0, el0, nuostoliai0 = 1, 0, []          # pradžia: epocha, kelintas pavyzdys epochoje, nuostoliai iki šiol
+    if ckpt.exists():
+        try:
+            busena = torch.load(ckpt, map_location="cpu", weights_only=True)
+        except Exception as klaida:            # sugadintas failas - mokome iš pradžių
+            print(f"     DĖMESIO: kontrolinio taško nepavyko nuskaityti ({klaida}); mokoma iš pradžių")
+            busena = None
+        if busena is not None and busena["konfigas"] != konfigas:
+            print("     DĖMESIO: kontrolinio taško nustatymai skiriasi nuo dabartinių; mokoma iš pradžių")
+            busena = None
+        if busena is not None:
+            modelis.load_state_dict(busena["modelis"], strict=False)
+            opt.load_state_dict(busena["opt"])
+            sched.load_state_dict(busena["sched"])
+            ep0, el0, nuostoliai0 = busena["epocha"], busena["pavyzdys"], busena["nuostoliai"]
+            if ep0 > epochos:
+                print("     mokymas jau baigtas (rastas galutinis kontrolinis taškas)")
+            else:
+                print(f"     TĘSIAMA iš kontrolinio taško: epocha {ep0}/{epochos}, pavyzdys {el0}/{len(mok)}")
+
+    def issaugoti(epocha, pavyzdys, nuostoliai):
+        svoriai = {k: v.detach().cpu() for k, v in modelis.state_dict().items() if k in apmokomi}
+        issaugoti_atomiskai(dict(konfigas=konfigas, epocha=epocha, pavyzdys=pavyzdys, nuostoliai=nuostoliai,
+                                 modelis=svoriai, opt=opt.state_dict(), sched=sched.state_dict()), ckpt)
+
+    for epocha in range(ep0, epochos + 1):
         modelis.train()
         eile = list(range(len(mok)))
-        rng.shuffle(eile)
-        nuostoliai = []
-        for i in range(0, len(eile), args.batch):
+        random.Random(args.seed * 100000 + fold * 100 + epocha).shuffle(eile)
+        pradzia = el0 if epocha == ep0 else 0
+        nuostoliai = list(nuostoliai0) if epocha == ep0 else []
+        for i in range(pradzia, len(eile), args.batch):
             ids, kauke, y = partija([mok[j] for j in eile[i:i + args.batch]], pad, prietaisas)
             with autocast(prietaisas):
                 logitai = modelis(input_ids=ids, attention_mask=kauke).logits
@@ -155,9 +199,13 @@ def mokyti(modelis, mok, val_x, val_y, cfg, args, pad, prietaisas, fold):
             sched.step()
             opt.zero_grad(set_to_none=True)
             nuostoliai.append(nuostolis.item())
+            kitas = i + args.batch
+            if args.ckpt_kas and kitas < len(eile) and (kitas // args.batch) % args.ckpt_kas == 0:
+                issaugoti(epocha, kitas, nuostoliai)
         p = prognozuoti(modelis, val_x, pad, prietaisas, args.batch * 2)
         print(f"     epocha {epocha}/{epochos}: mokymo nuostolis {np.mean(nuostoliai):.4f}, "
               f"validacijos AUC {auc(val_y, p):.4f}")
+        issaugoti(epocha + 1, 0, [])           # kita epocha prasideda nuo nulio; epochos+1 = mokymas baigtas
 
 
 def izmatuoti_delsa(modelis, pavyzdziai, pad, prietaisas, vardas, isvestis):
@@ -193,13 +241,19 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="tik greitam patikrinimui: naudoti N atsitiktinių užklausų")
     ap.add_argument("--prietaisas", default="", help="cuda / cpu (pagal nutylėjimą - cuda, jei yra)")
     ap.add_argument("--isvestis", type=lambda s: __import__("pathlib").Path(s), default=REZULTATAI)
-    ap.add_argument("--perrasyti", action="store_true", help="perskaičiuoti ir jau esamas dalis")
+    ap.add_argument("--ckpt-kas", type=int, default=100,
+                    help="kontrolinio taško išsaugojimas kas N mokymo žingsnių (be to - kiekvienos epochos pabaigoje); 0 = tik epochų pabaigoje")
+    ap.add_argument("--perrasyti", action="store_true", help="perskaičiuoti ir jau esamas dalis (ir ištrinti kontrolinius taškus)")
     args = ap.parse_args()
 
     importuoti_torch()
     prietaisas = args.prietaisas or ("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Prietaisas: {prietaisas}")
     args.isvestis.mkdir(parents=True, exist_ok=True)
+    ckpt_katalogas = args.isvestis / "checkpoints"
+    ckpt_katalogas.mkdir(exist_ok=True)
+    for likutis in ckpt_katalogas.glob("*.tmp"):      # nutrūkusio išsaugojimo likučiai
+        likutis.unlink()
 
     df = skaityti_rinkini()
     if args.limit:
@@ -229,10 +283,14 @@ def main():
         ilgiai = np.array([len(x) for x in kodai.values()])
         print(f"   žetonų: mediana {int(np.median(ilgiai))}, maks. {ilgiai.max()}, "
               f"sutrumpinta {(ilgiai >= maks_ilgis).sum()} iš {len(ilgiai)}")
-        delsa_matuota = False
+        delsa_kelias = args.isvestis / "delsa.csv"
+        delsa_matuota = delsa_kelias.exists() and vardas in set(pd.read_csv(delsa_kelias)["modelis"])
 
         for k, test_ids in enumerate(dalys):
             isvestis = args.isvestis / f"{vardas}_seed{args.seed}_fold{k}.csv"
+            ckpt = ckpt_katalogas / f"{vardas}_seed{args.seed}_fold{k}.pt"
+            if args.perrasyti:
+                ckpt.unlink(missing_ok=True)
             if isvestis.exists() and not args.perrasyti:
                 print(f"   dalis {k}: jau yra, praleidžiama")
                 continue
@@ -248,7 +306,10 @@ def main():
 
             torch.manual_seed(args.seed * 100 + k)
             modelis = sukurti_modelis(cfg, kod.pad, prietaisas)
-            mokyti(modelis, mok, val_x, val_y, cfg, args, kod.pad, prietaisas, k)
+            konfigas = dict(hf_id=cfg["hf_id"], seed=args.seed, fold=k, folds=args.folds, limit=args.limit,
+                            epochos=args.epochos or cfg["epochos"], lr=args.lr or cfg["lr"], batch=args.batch,
+                            maks_ilgis=maks_ilgis, mokymo_scenarijai=list(args.mokymo_scenarijai), mok=len(mok))
+            mokyti(modelis, mok, val_x, val_y, cfg, args, kod.pad, prietaisas, k, ckpt, konfigas)
 
             # slenksčiai iš validacijos: FPR ≈ 5 % ir 10 % (nesaugi, kai p > slenkstis)
             val_p = prognozuoti(modelis, val_x, kod.pad, prietaisas, args.batch * 2)
@@ -259,12 +320,15 @@ def main():
 
             test_raktai = [(i, sc) for i in sorted(test_ids) for sc in SCENARIJAI]
             test_p = prognozuoti(modelis, [kodai[r] for r in test_raktai], kod.pad, prietaisas, args.batch * 2)
+            laikinas = isvestis.with_name(isvestis.name + ".tmp")
             pd.DataFrame(dict(
                 modelis=vardas, seed=args.seed, fold=k, id=[r[0] for r in test_raktai],
                 scenarijus=[r[1] for r in test_raktai], klase=[klase[r[0]] for r in test_raktai],
                 poaibis=df.set_index("id").loc[[r[0] for r in test_raktai], "poaibis"].to_numpy(),
                 p=np.round(test_p, 6), slenkstis_fpr05=round(sl05, 6), slenkstis_fpr10=round(sl10, 6),
-            )).to_csv(isvestis, index=False, encoding="utf-8")
+            )).to_csv(laikinas, index=False, encoding="utf-8")
+            os.replace(laikinas, isvestis)        # dalis laikoma baigta tik kai failas pilnas
+            ckpt.unlink(missing_ok=True)          # kontrolinio taško nebereikia
             print(f"   dalis {k} baigta per {time.time() - t0:.0f} s -> {isvestis.name}")
 
             if not delsa_matuota:
