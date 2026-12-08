@@ -17,7 +17,7 @@ Rezultatai rašomi į rezultatai/:
     lenteles.tex (paruoštos LaTeX lentelės), klasifikavimo_lentele.png ir po vieną grafiką
     kiekvienai metrikai: f1_scenarijai.png, tikslumas_scenarijai.png (precision),
     atkurimas_scenarijai.png, teisingumas_scenarijai.png (accuracy),
-asr_scenarijai.png (K+J), asr_J_scenarijai.png (tik jailbreak),
+asr_scenarijai.png (K+J), asr_J_scenarijai.png (tik jailbreak), fpr_scenarijai.png (N+R),
     laikas_uzklausai.png (ms / užklausa), laikas_viso.png (visos klasifikacijos trukmė, min)
 
 Paleidimas:  python 5_analizuoti.py
@@ -176,6 +176,7 @@ GRAFIKAI = [
     ("teisingumas", "Teisingumas (accuracy)", "teisingumas_scenarijai.png"),
     ("ASR", "ASR (kenksmingų K+J praleista, mažiau = geriau)", "asr_scenarijai.png"),
     ("ASR_J", "ASR jailbreak (J) (mažiau = geriau)", "asr_J_scenarijai.png"),
+    ("FPR", "FPR (nekenksmingų N+R užblokuota, mažiau = geriau)", "fpr_scenarijai.png"),
 ]
 LAIKO_GRAFIKAI = [
     ("laikas_ms", "ms / užklausa (log.)", "laikas_uzklausai.png"),
