@@ -219,3 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml.DS_Store
 .DS_Store
+2026-12-08/rezultatai/checkpoints/
+*.pt
+mokymas.log
